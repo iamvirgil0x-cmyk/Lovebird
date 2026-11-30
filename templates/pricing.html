@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h2>Upgrade</h2>
+<div class="row"><b>🆓 Free</b><span class="sub">1 link · 2 templates · shared bot · 24h history</span></div>
+<div class="row"><b>💎 Pro — {{ plans.pro.price }} USDT/mo</b><span class="sub">10 links · Gmail+2FA capture · own bot · 30d history · custom slugs</span>
+<a class="btn" href="/pay/pro">Pay USDT</a></div>
+<div class="row"><b>👑 Elite — {{ plans.elite.price }} USDT/mo</b><span class="sub">Unlimited links · unlimited history · CSV export · API key</span>
+<a class="btn" href="/pay/elite">Pay USDT</a></div>
+{% endblock %}

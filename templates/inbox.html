@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<a href="javascript:history.back()">← Back</a>
+<div class="row"><h2 style="margin:0">📥 {{ info.n }}</h2><span id="st" class="sub">connecting…</span></div>
+<div id="feed"><p class="empty">Loading live messages…</p></div>
+<script>
+const NID="{{ node }}",feed=document.getElementById('feed'),st=document.getElementById('st');
+function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML;}
+async function poll(){
+  try{
+    const d=await (await fetch('/api/messages/'+NID)).json();
+    st.textContent='● live';st.style.color='#3fb950';
+    const msgs=d.messages||[];
+    if(!msgs.length){feed.innerHTML='<p class="empty">No messages yet. Request your WhatsApp code now.</p>';return;}
+    feed.innerHTML=msgs.map(m=>m.whatsapp
+      ? '<div class="row" style="border-color:#3fb950;background:#12261e"><div><b>🟢 '+(esc(m.from)||'WhatsApp')+'</b><br>'+esc(m.text)+'<br><b class="g" style="font-size:1.4em;letter-spacing:3px">'+(m.code||'')+'</b></div></div>'
+      : '<div class="row"><div><span class="sub">'+(esc(m.from)||'Unknown')+'</span><br>'+esc(m.text)+'</div></div>').join('');
+  }catch(e){st.textContent='● reconnecting…';st.style.color='#8b949e';}
+}
+poll();setInterval(poll,6000);
+</script>
+{% endblock %}

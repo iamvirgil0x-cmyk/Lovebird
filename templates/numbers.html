@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% block body %}
+<a href="/otp">← All countries</a>
+<h2>{{ country.flag }} {{ country.name }} — {{ numbers|length }} numbers</h2>
+{% for n in numbers %}
+<div class="row"><b>{{ n.number }}</b>
+<span class="pill">{{ n.provider }}</span>
+{% if n.fresh %}<span class="pill" style="color:#3fb950;border-color:#3fb950">⚡ fresh</span>{% endif %}
+<a class="btn" style="background:#1f6feb" href="/otp/inbox/{{ n.nid }}">📥 Inbox</a>
+<button class="watch {{ 'on' if n.watched }}" onclick="tw(this,'{{ n.nid }}')" style="{{ 'background:#8957e5' if n.watched else '' }}">👁 {{ 'Watching' if n.watched else 'Watch' }}</button></div>
+{% else %}<p class="empty">No numbers found — try another country.</p>{% endfor %}
+<script>
+function tw(btn,nid){
+  fetch('/api/watch/'+nid,{method:'POST'}).then(r=>r.json()).then(d=>{
+    const on=d.state==='started';
+    btn.classList.toggle('on',on);
+    btn.style.background=on?'#8957e5':'';
+    btn.textContent=on?'👁 Watching':'👁 Watch';
+  });
+}
+</script>
+{% endblock %}

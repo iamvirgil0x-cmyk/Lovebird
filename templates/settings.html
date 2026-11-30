@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block body %}
+<h2>Telegram settings</h2>
+{% if msg %}<p class="msg">{{ msg }}</p>{% endif %}
+<p class="sub">Your own bot is a Pro/Elite feature. Free tier uses the platform bot (set LOVEBIRD_BOT_TOKEN on the server).</p>
+<form method="post">
+<input name="tg_token" value="{{ u.tg_token or '' }}" placeholder="Your bot token (Pro+)">
+<input name="tg_chat" value="{{ u.tg_chat or '' }}" placeholder="Your chat ID">
+<button>Save</button> <button name="test" value="1">Save &amp; Test</button></form>
+<p class="sub" style="margin-top:14px">Elite API key: <code>{{ u.api_key or '—' }}</code></p>
+{% endblock %}

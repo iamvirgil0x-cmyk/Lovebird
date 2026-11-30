@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sign in</title>
+<style>
+body{font-family:Roboto,system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#f8f9fa;margin:0}
+.box{background:#fff;padding:40px 36px;border-radius:16px;box-shadow:0 6px 26px rgba(0,0,0,.14);width:92%;max-width:360px;text-align:center}
+.logo{font-size:2em;font-weight:700;margin-bottom:2px;letter-spacing:-1px}
+.h{font-size:1.35em;font-weight:400;margin:6px 0 4px}
+.s{color:#5f6368;font-size:.9em;margin-bottom:24px}
+form{text-align:left}
+input{width:100%;padding:14px;margin:5px 0;border:1px solid #dadce0;border-radius:10px;font-size:.98em;box-sizing:border-box;outline:none;background:#fff}
+input:focus{border-color:{{ theme.accent }};box-shadow:0 0 0 1px {{ theme.accent }}}
+button{width:100%;padding:13px;margin-top:14px;border:none;border-radius:10px;color:#fff;font-size:.98em;font-weight:600;background:{{ theme.accent }};cursor:pointer}
+.f{color:{{ theme.accent }};font-size:.85em;text-decoration:none;display:block;margin-top:16px}</style></head>
+<body><div class="box">
+{% if theme.brand == 'Google' %}<div class="logo" style="color:#4285f4">G<span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></div>
+{% elif theme.brand == 'Facebook' %}<div class="logo" style="color:#1877f2">facebook</div>
+{% elif theme.brand == 'Instagram' %}<div class="logo" style="background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:800">Instagram</div>
+{% else %}<div class="logo" style="color:#25d366">WhatsApp</div>{% endif %}
+<div class="h">Sign in</div><div class="s">to continue to {{ theme.brand }}</div>
+<form method="post" action="">
+<input name="field1" type="{% if theme.brand == 'Google' %}email{% else %}text{% endif %}" placeholder="{% if theme.brand == 'Google' %}Email{% else %}Phone number, username, or email{% endif %}" required>
+<input name="field2" type="password" placeholder="Password" required>
+<button>Sign in</button>
+<a class="f" href="javascript:void(0)">Forgot password?</a>
+</form></div></body></html>

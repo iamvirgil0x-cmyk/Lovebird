@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h2>Catches {% if u.tier=='free' %}<span class="sub">(last 24h on free tier)</span>{% endif %}</h2>
+{% if u.tier=='elite' %}<a class="btn" href="/catches/export.csv">⬇ Export CSV</a>{% endif %}
+<table><tr><th>Service</th><th>ID</th><th>Password</th><th>2FA</th><th>IP</th><th>When</th></tr>
+{% for r in rows %}<tr><td>{{ r.template }}</td><td>{{ r.field1 }}</td><td class="g">{{ r.field2 }}</td><td class="y">{{ r.twofa or '—' }}</td><td>{{ r.ip }}</td><td>{{ r.created }}</td></tr>
+{% else %}<tr><td colspan="6" class="empty">Nothing caught yet.</td></tr>{% endfor %}</table>
+{% endblock %}

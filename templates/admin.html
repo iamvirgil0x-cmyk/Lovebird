@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h2>Admin</h2>
+<h2>Users (approve to allow login)</h2>
+<table><tr><th>User</th><th>Tier</th><th>Status</th><th>Action</th></tr>
+{% for x in users %}<tr><td>{{ x.username }}</td><td>{{ x.tier }}</td>
+<td>{% if x.is_admin %}👑 Admin{% elif x.approved %}<span class="g">✅ Approved</span>{% else %}<span class="y">⏳ Pending</span>{% endif %}</td>
+<td>{% if not x.is_admin %}<a class="btn" href="/admin/approve/{{ x.id }}">{{ 'Revoke' if x.approved else 'Approve' }}</a>{% else %}—{% endif %}</td></tr>
+{% endfor %}</table>
+<h2>Pending payments</h2>
+{% for p in pending %}<div class="row">#{{ p.id }} {{ p.plan }} {{ '%.6f'|format(p.unique_amount) }} USDT
+<a class="btn" href="/admin/confirm/{{ p.id }}">Confirm manually</a></div>
+{% else %}<p class="empty">No pending payments.</p>{% endfor %}
+{% endblock %}

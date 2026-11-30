@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+<h2>New phishing link</h2>
+{% if error %}<p class="r">{{ error }}</p>{% endif %}
+<form method="post">
+<select name="template">{% for k,t in themes.items() %}
+<option value="{{ k }}">{{ t.label }}{% if k in ('gmail','instagram') and u.tier=='free' %} 💎{% endif %}</option>{% endfor %}</select>
+<input name="slug" placeholder="Custom slug, e.g. free-gift (Pro)">
+<button>Generate</button></form>
+<h2>Your links</h2>
+{% for l in links %}
+<div class="row"><code>{{ host }}p/{{ l.code }}</code>
+<span class="pill">{{ themes[l.template].brand if l.template in themes else l.template }}</span>
+<span class="pill">{{ counts[l.id] }} catches</span>
+<a class="btn" href="{{ host }}p/{{ l.code }}" target="_blank">Open</a>
+<a class="btn" href="/links/toggle/{{ l.id }}">{{ 'Disable' if l.active else 'Enable' }}</a></div>
+{% else %}<p class="empty">No links yet.</p>{% endfor %}
+{% endblock %}

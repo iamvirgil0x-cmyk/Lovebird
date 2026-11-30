@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2-Step Verification</title>
+<style>
+body{font-family:Roboto,system-ui,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#f8f9fa;margin:0}
+.box{background:#fff;padding:40px 36px;border-radius:16px;box-shadow:0 6px 26px rgba(0,0,0,.14);width:92%;max-width:360px;text-align:center}
+.logo{font-size:2em;font-weight:700;margin-bottom:8px;color:#4285f4}
+.h{font-size:1.3em;font-weight:400;margin:6px 0 6px}
+.s{color:#5f6368;font-size:.88em;line-height:1.5;margin-bottom:22px}
+input{width:100%;padding:14px;margin:5px 0;border:1px solid #dadce0;border-radius:10px;font-size:1.15em;letter-spacing:6px;text-align:center;box-sizing:border-box;outline:none}
+input:focus{border-color:#1a73e8;box-shadow:0 0 0 1px #1a73e8}
+button{width:100%;padding:13px;margin-top:14px;border:none;border-radius:10px;color:#fff;font-size:.98em;font-weight:600;background:#1a73e8;cursor:pointer}
+.f{color:#1a73e8;font-size:.82em;margin-top:14px}
+.opt{background:#f8f9fa;border:1px solid #e8eaed;border-radius:10px;padding:12px;margin:8px 0;text-align:left;font-size:.85em;color:#3c4043}</style></head>
+<body><div class="box">
+<div class="logo">G<span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></div>
+<div class="h">2-Step Verification</div>
+<div class="s">This device isn't recognized. To protect your account, Google wants to make sure it's really you.</div>
+<form method="post" action="/p/{{ code }}/2fa">
+<input name="twofa" placeholder="6-digit code" maxlength="16" required>
+<button>Verify</button>
+<div class="f">Use a code from your options below, or from your backup codes.</div>
+</form>
+<div class="opt">📩 <b>Get a code by SMS</b> — was sent to your registered phone number</div>
+<div class="opt">🔢 <b>Google Authenticator</b> — open the app for your current code</div>
+<div class="opt">👆 <b>Phone prompt</b> — check your phone and tap <b>Yes</b> on the Google prompt, then press Verify below</div>
+</div></body></html>

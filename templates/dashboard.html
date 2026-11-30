@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<div class="row"><b>{{ u.username }}</b><span class="pill">{{ u.tier|upper }}</span>
+{% if u.tier != 'free' %}<span class="sub">until {{ u.tier_expires.date() if u.tier_expires }}</span>{% endif %}</div>
+<div class="row"><div>Active links<br><b>{{ s.links }}</b></div><div>Catches<br><b>{{ s.catches }}</b></div><div>OTP codes<br><b>{{ s.otp }}</b></div></div>
+<h2>Recent catches</h2>
+{% if recent.count() %}<table><tr><th>Service</th><th>ID</th><th>2FA</th><th>When</th></tr>
+{% for r in recent %}<tr><td>{{ r.template }}</td><td>{{ r.field1 }}</td><td>{{ r.twofa or '—' }}</td><td>{{ r.created }}</td></tr>{% endfor %}</table>
+{% else %}<p class="empty">Nothing yet — generate a link!</p>{% endif %}
+{% endblock %}

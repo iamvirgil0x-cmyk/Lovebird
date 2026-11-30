@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ plan.label }}</h2>
+{% if not wallet %}<p class="r">No wallet configured yet (set USDT_WALLET). Payments will need admin confirm.</p>{% endif %}
+<p class="sub">Send <b class="g">{{ '%.6f'|format(p.unique_amount) }} USDT (TRC20)</b> — this exact amount confirms you automatically.</p>
+<div class="row"><img src="{{ qr }}" alt="QR" style="border-radius:10px">
+<div><span class="sub">Wallet (TRC20):</span><br><code style="word-break:break-all">{{ wallet }}</code></div></div>
+<p class="sub">Auto-check runs every 90s. Paid but not confirmed? Enter your TXID:</p>
+<div class="row"><input id="tx" placeholder="TXID from Tronscan" style="margin:0"><button onclick="check(true)">Verify</button>
+<button style="background:#1f6feb" onclick="check(false)">Just check</button></div>
+<p id="st" class="sub">Status: {{ p.status }}</p>
+<script>
+async function check(useTx){
+  const t=document.getElementById('tx').value.trim();
+  const d=await (await fetch('/api/verify/{{ p.id }}',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({txid:useTx?t:''})})).json();
+  document.getElementById('st').textContent='Status: '+(d.status||'?');
+  if(d.status==='confirmed')location='/dashboard';
+}
+</script>
+{% endblock %}

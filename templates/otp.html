@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}
+<h2>OTP numbers by country</h2>
+<input id="q" placeholder="🔍 Search country..." oninput="document.querySelectorAll('.card').forEach(c=>c.style.display=c.dataset.n.includes(this.value.toLowerCase())?'':'none')">
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px">
+{% for c in countries %}
+<a class="card" href="/otp/c/{{ c.key|urlencode }}" data-n="{{ c.name|lower }}" style="background:#161b22;border:1px solid #30363d;border-radius:10px;padding:12px;text-align:center;color:#e6edf3"><span style="font-size:1.8em">{{ c.flag }}</span><br>{{ c.name }}</a>
+{% else %}<p class="empty">Providers unreachable — refresh later.</p>{% endfor %}
+</div>
+<h2>Recent codes</h2>
+{% if recent.count() %}<table><tr><th>Number</th><th>Code</th><th>When</th></tr>
+{% for r in recent %}<tr><td>{{ r.number }}</td><td class="g">{{ r.code }}</td><td>{{ r.created }}</td></tr>{% endfor %}</table>
+{% else %}<p class="empty">No codes yet.</p>{% endif %}
+{% endblock %}
